@@ -3,7 +3,7 @@
   "currency": "₦",
   "websites": [
     {"name": "ZENITH BOOST", "note": "Virtual numbers and social media boosting, priced in naira.", "url": "https://zenith-boost.onrender.com"},
-    {"name": "ur6 panel", "note": "Hosting control panel with a live server console and file editor.", "url": ""}
+    {"name": "ur6 panel", "note": "Hosting control panel with a live server console and file editor.", "url": "https://ur6pterodactylpanel.devs.dev"}
   ],
   "products": [
     {"id": "md-base", "name": "Prime Zenith MD bot base", "note": "WhatsApp bot source, many commands.", "price": null},
