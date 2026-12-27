@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Tech · Web developer, Nigeria</title>
+<meta name="description" content="Prime Tech builds websites, panels and bots. See the sites and buy digital products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c0c0e;--ink2:#141417;--line:#26262b;--paper:#ece8e1;--mute:#8d8b86;--brass:#b59a62}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--paper);font:400 16px/1.6 Inter,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.mark{font-size:26px;font-weight:600;letter-spacing:.01em}
+.cartbtn{background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
+.cartbtn b{color:var(--brass);font-weight:600;margin-left:6px}
+.hero{padding:84px 0 64px}
+.hero h1{font-size:clamp(44px,9vw,72px);line-height:1.02;font-weight:500;letter-spacing:-.01em}
+.hero p{margin-top:22px;max-width:46ch;color:var(--mute);font-size:18px}
+.contact{display:inline-block;margin-top:32px;padding:13px 26px;border:1px solid var(--brass);color:var(--brass);border-radius:2px;font-weight:500}
+.contact:hover{background:var(--brass);color:var(--ink)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;font-weight:500;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row h3{font-size:18px;font-weight:600}
+.row p{color:var(--mute);font-size:15px;margin-top:2px}
+.go{color:var(--brass);font-size:14px;white-space:nowrap}
+.soon{color:var(--mute);font-size:14px;white-space:nowrap}
+.price{color:var(--paper);font-size:15px;white-space:nowrap}
+.add{background:none;border:1px solid var(--line);padding:9px 16px;border-radius:2px;font-size:14px;white-space:nowrap}
+.add:hover{border-color:var(--brass);color:var(--brass)}
+footer{padding:36px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+/* cart drawer */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--ink2);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .28s;display:flex;flex-direction:column;padding:24px}
+body.open .veil{opacity:1;pointer-events:auto}
+body.open .drawer{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dhead h2{margin:0;font-size:28px}
+.x{background:none;border:0;font-size:26px;color:var(--mute)}
+.items{flex:1;overflow:auto}
+.item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item small{color:var(--mute);display:block}
+.qty{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:none;border-radius:50%}
+.empty{color:var(--mute);padding:24px 0}
+.total{display:flex;justify-content:space-between;padding:16px 0 6px;font-weight:600}
+.note{color:var(--mute);font-size:13px;margin-bottom:14px}
+.order{display:block;text-align:center;padding:14px;background:var(--brass);color:var(--ink);font-weight:600;border-radius:2px}
+.order[aria-disabled=true]{opacity:.4;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="mark serif">Prime Tech</span>
+    <button class="cartbtn" id="openCart" aria-label="Open cart">Cart<b id="count">0</b></button>
+  </header>
+
+  <div class="hero">
+    <h1 class="serif">Websites, panels and bots, built in Nigeria.</h1>
+    <p>I build and run web platforms and WhatsApp and Telegram bots. Message me to start a project or buy a product below.</p>
+    <a class="contact" id="wa" href="#">Message on WhatsApp</a>
+  </div>
+
+  <section>
+    <h2 class="serif">Websites</h2>
+    <div id="sites"></div>
+  </section>
+
+  <section>
+    <h2 class="serif">Digital products</h2>
+    <div id="shop"></div>
+  </section>
+
+  <footer>Prime Tech · Nigeria</footer>
+</div>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="dhead"><h2 class="serif">Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="total"><span>Total</span><span id="total">—</span></div>
+  <p class="note" id="note"></p>
+  <a class="order" id="order" href="#" aria-disabled="true">Send order on WhatsApp</a>
+</aside>
+
+<script>
+(function(){
+  var data = {whatsapp:"awaitprimetech",currency:"₦",websites:[],products:[]};
+  var cart = {};
+  try { cart = JSON.parse(localStorage.getItem("pt-cart")||"{}"); } catch(e){}
+  var $ = function(id){return document.getElementById(id)};
+  var esc = function(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML};
+  function money(n){return data.currency+Number(n).toLocaleString("en-NG")}
+  function save(){try{localStorage.setItem("pt-cart",JSON.stringify(cart))}catch(e){}}
+  function byId(id){return data.products.filter(function(p){return p.id===id})[0]}
+
+  function renderSites(){
+    $("sites").innerHTML = data.websites.map(function(w){
+      var side = w.url ? '<a class="go" href="'+esc(w.url)+'">Visit site</a>' : '<span class="soon">Address coming soon</span>';
+      return '<div class="row"><div><h3>'+esc(w.name)+'</h3><p>'+esc(w.note)+'</p></div>'+side+'</div>';
+    }).join("");
+  }
+  function renderShop(){
+    $("shop").innerHTML = data.products.map(function(p){
+      var price = p.price==null ? "Price on WhatsApp" : money(p.price);
+      return '<div class="row"><div><h3>'+esc(p.name)+'</h3><p>'+esc(p.note)+'</p></div>'+
+        '<div style="text-align:right"><div class="price">'+price+'</div><button class="add" data-add="'+esc(p.id)+'">Add to cart</button></div></div>';
+    }).join("");
+  }
+  function renderCart(){
+    var ids = Object.keys(cart).filter(function(id){return byId(id) && cart[id]>0});
+    var n = ids.reduce(function(s,id){return s+cart[id]},0);
+    $("count").textContent = n;
+    if(!ids.length){
+      $("items").innerHTML = '<p class="empty">Your cart is empty. Add a product to start an order.</p>';
+      $("total").textContent = "—"; $("note").textContent = "";
+      $("order").setAttribute("aria-disabled","true"); $("order").href="#"; return;
+    }
+    var total = 0, unpriced = 0, lines = [];
+    $("items").innerHTML = ids.map(function(id){
+      var p = byId(id), q = cart[id];
+      if(p.price==null){unpriced++} else {total += p.price*q}
+      lines.push(q+" x "+p.name+(p.price==null?" (price?)":" - "+money(p.price*q)));
+      return '<div class="item"><div>'+esc(p.name)+'<small>'+(p.price==null?"Price on WhatsApp":money(p.price))+'</small>'+
+        '<div class="qty"><button data-dec="'+esc(id)+'" aria-label="Remove one">−</button><span>'+q+'</span><button data-inc="'+esc(id)+'" aria-label="Add one">+</button></div></div>'+
+        '<button class="x" data-del="'+esc(id)+'" aria-label="Remove item">×</button></div>';
+    }).join("");
+    $("total").textContent = total ? money(total) : "—";
+    $("note").textContent = unpriced ? "Some items are priced on WhatsApp and are not in this total." : "You pay after we confirm on WhatsApp.";
+    var msg = "Hello Prime Tech, I want to order:\n"+lines.join("\n")+(total?"\nTotal: "+money(total):"");
+    $("order").removeAttribute("aria-disabled");
+    $("order").href = "https://wa.me/"+data.whatsapp+"?text="+encodeURIComponent(msg);
+  }
+  function setOpen(v){document.body.classList.toggle("open",v)}
+
+  document.addEventListener("click",function(e){
+    var t = e.target;
+    if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;save();renderCart();setOpen(true)}
+    else if(t.dataset.inc){cart[t.dataset.inc]++;save();renderCart()}
+    else if(t.dataset.dec){cart[t.dataset.dec]--;if(cart[t.dataset.dec]<=0)delete cart[t.dataset.dec];save();renderCart()}
+    else if(t.dataset.del){delete cart[t.dataset.del];save();renderCart()}
+  });
+  $("openCart").onclick=function(){setOpen(true)};
+  $("closeCart").onclick=$("veil").onclick=function(){setOpen(false)};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false)});
+
+  fetch("/api/products").then(function(r){return r.json()}).then(function(d){
+    data = d; $("wa").href = "https://wa.me/"+d.whatsapp;
+    renderSites(); renderShop(); renderCart();
+  });
+})();
+</script>
+</body>
+</html>
