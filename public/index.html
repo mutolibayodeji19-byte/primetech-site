@@ -155,7 +155,7 @@ body.open .drawer{transform:none}
   $("closeCart").onclick=$("veil").onclick=function(){setOpen(false)};
   document.addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false)});
 
-  fetch("/api/products").then(function(r){return r.json()}).then(function(d){
+  fetch("products.json").then(function(r){return r.json()}).then(function(d){
     data = d; $("wa").href = "https://wa.me/"+d.whatsapp;
     renderSites(); renderShop(); renderCart();
   });
